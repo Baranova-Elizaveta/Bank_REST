@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: bank-postgres-dev
+    environment:
+      POSTGRES_DB: bankdb_dev
+      POSTGRES_USER: bank_user
+      POSTGRES_PASSWORD: bank_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    networks:
+      - bank-dev-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: bank-redis-dev
+    ports:
+      - "6379:6379"
+    networks:
+      - bank-dev-network
+
+volumes:
+  postgres_dev_data:
+
+networks:
+  bank-dev-network:
+    driver: bridge
